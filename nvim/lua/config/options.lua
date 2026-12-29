@@ -7,6 +7,7 @@ g.python3_host_prog = "/opt/homebrew/bin/python3.11"
 g.loaded_node_provider = 0
 g.loaded_perl_provider = 0
 g.loaded_ruby_provider = 0
+g.no_markdown_maps = 1 -- Use Neovim's Tree-sitter motions without duplicate Vimscript mappings.
 
 -- General
 opt.iskeyword:append("-")

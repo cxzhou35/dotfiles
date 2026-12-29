@@ -36,6 +36,10 @@ return {
             },
           },
         },
+        -- Exclude these from mason-lspconfig auto-enable on older installations.
+        clangd = { enabled = false },
+        texlab = { enabled = false },
+        pyright = { enabled = false },
         lua_ls = {
           single_file_support = true,
           filetypes = { "lua" },

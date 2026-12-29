@@ -8,13 +8,7 @@ return {
       end
     end,
   },
-  {
-    "mason-org/mason.nvim",
-    opts = function(_, opts)
-      opts.ensure_installed = opts.ensure_installed or {}
-      vim.list_extend(opts.ensure_installed, { "json-lsp", "yaml-language-server" })
-    end,
-  },
+
   {
     "b0o/SchemaStore.nvim",
     lazy = true,
@@ -23,9 +17,9 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
-      -- make sure mason installs the server
       servers = {
         jsonls = {
+          mason = vim.fn.executable("vscode-json-language-server") == 0,
           -- lazy-load schemastore when needed
           on_new_config = function(new_config)
             new_config.settings.json.schemas = new_config.settings.json.schemas or {}

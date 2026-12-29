@@ -7,25 +7,12 @@ return {
       end
     end,
   },
-  {
-    "mason-org/mason.nvim",
-    opts = function(_, opts)
-      opts.ensure_installed = opts.ensure_installed or {}
-      vim.list_extend(opts.ensure_installed, {
-        "tailwindcss-language-server",
-        "typescript-language-server",
-        "css-lsp",
-        "prettier",
-        "prettierd",
-      })
-    end,
-  },
 
   {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        cssls = {},
+        cssls = { mason = vim.fn.executable("vscode-css-language-server") == 0 },
         tailwindcss = {},
         ts_ls = {
           root_markers = { ".git" },
@@ -55,7 +42,7 @@ return {
             },
           },
         },
-        html = {},
+        html = { mason = vim.fn.executable("vscode-html-language-server") == 0 },
         yamlls = {
           filetypes = { "yaml", "yaml.dockerfile" },
           settings = {

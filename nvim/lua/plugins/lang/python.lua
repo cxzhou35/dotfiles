@@ -1,5 +1,3 @@
-local lsp = "basedpyright"
-
 return {
   {
     "nvim-treesitter/nvim-treesitter",
@@ -9,19 +7,12 @@ return {
       end
     end,
   },
-  {
-    "mason-org/mason.nvim",
-    opts = function(_, opts)
-      opts.ensure_installed = opts.ensure_installed or {}
-      vim.list_extend(opts.ensure_installed, { "basedpyright", "black", "mypy" })
-    end,
-  },
+
   {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
         basedpyright = {
-          enabled = lsp == "basedpyright",
           filetypes = { "python" },
           root_markers = {
             "pyproject.toml",
@@ -52,40 +43,6 @@ return {
                   reportUnknownParameterType = false,
                   reportMissingImports = "error",
                   reportMissingParameterType = false,
-                },
-              },
-            },
-          },
-        },
-        pyright = {
-          enabled = lsp == "pyright",
-          filetypes = { "python" },
-          settings = {
-            python = {
-              analysis = {
-                logLevel = "Warning",
-                typeCheckingMode = "basic", -- off, basic, strict
-                autoSearchPaths = true,
-                useLibraryCodeForTypes = true,
-                autoImportCompletions = true,
-                diagnosticMode = "workspace",
-                diagnosticSeverityOverrides = {
-                  strictListInference = true,
-                  strictDictionaryInference = true,
-                  strictSetInference = true,
-                  reportUnusedImport = "warning",
-                  reportUnusedClass = "warning",
-                  reportUnusedFunction = "warning",
-                  reportUnusedVariable = "warning",
-                  reportUnusedCoroutine = "warning",
-                  reportDuplicateImport = "warning",
-                  reportPrivateUsage = "warning",
-                  reportUnusedExpression = "warning",
-                  reportConstantRedefinition = "error",
-                  reportIncompatibleMethodOverride = "error",
-                  reportMissingImports = "error",
-                  reportUndefinedVariable = "error",
-                  reportAssertAlwaysTrue = "error",
                 },
               },
             },

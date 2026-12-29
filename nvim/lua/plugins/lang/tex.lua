@@ -12,21 +12,16 @@ return {
       end
     end,
   },
-  {
-    "mason-org/mason.nvim",
-    opts = function(_, opts)
-      opts.ensure_installed = opts.ensure_installed or {}
-      vim.list_extend(opts.ensure_installed, { "texlab", "tex-fmt" })
-    end,
-  },
 
   {
     "lervag/vimtex",
     lazy = false, -- lazy-loading will disable inverse search
     ft = { "tex", "bib" },
-    keys = { { "<leader>v", ":VimtexView<CR>", desc = "Vimtex Preview" } },
+    keys = {
+      { "<leader>v", ":VimtexView<CR>", desc = "Vimtex Preview" },
+      { "<leader>K", "<plug>(vimtex-doc-package)", ft = { "tex", "bib" }, desc = "Vimtex Docs", silent = true },
+    },
     init = function()
-      -- maapings
       vim.g.vimtex_mappings_disable = { ["n"] = { "K" } } -- disable `K` as it conflicts with LSP hover
       -- viewer
       vim.g.vimtex_view_enabled = 1
@@ -63,19 +58,5 @@ return {
       })
     end,
     config = function() end,
-  },
-  {
-    "neovim/nvim-lspconfig",
-    optional = true,
-    opts = {
-      servers = {
-        texlab = {
-          filetypes = { "tex", "bib" },
-          keys = {
-            { "<Leader>K", "<plug>(vimtex-doc-package)", desc = "Vimtex Docs", silent = true },
-          },
-        },
-      },
-    },
   },
 }

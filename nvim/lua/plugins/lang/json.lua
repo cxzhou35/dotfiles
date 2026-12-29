@@ -1,4 +1,4 @@
-local schema_handlers = { ["vscode/content"] = require("util.json_schema") }
+local schema_handlers = { ["vscode/content"] = require("util.json_schema").handler }
 
 return {
   {

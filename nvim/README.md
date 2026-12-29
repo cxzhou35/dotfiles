@@ -88,7 +88,8 @@ and `:ConformInfo`.
 | JSON and JSONC | `jsonls` uses SchemaStore for completion and validation. JSONC files keep their formatting on save. |
 | YAML | `yamlls` uses the same SchemaStore catalog as JSON for completion and validation. |
 | Markdown | Marksman provides LSP features. Automatic formatting is disabled. See [Markdown shortcuts](#markdown). |
-| Lua, shell and TOML | Conform uses `stylua`, `shfmt` and `taplo` respectively. |
+| TOML | Taplo provides completion and validation. Conform uses `taplo` for formatting. |
+| Lua and shell | Conform uses `stylua` and `shfmt` respectively. |
 | C and C++ | Install `clang-format` separately for formatting. |
 | TeX | VimTeX uses `latexmk` and Skim on macOS. Conform uses `tex-fmt`. |
 
@@ -98,6 +99,14 @@ They share a cache of HTTPS schemas under `stdpath("cache")/schemas`
 the saved copy while `curl` refreshes it in the background. A failed refresh
 leaves the previous copy intact. HTTP URLs and URLs containing `?` or `@`
 bypass the disk cache.
+
+Taplo 0.10 reads its catalog before receiving LSP settings and expects an older
+SchemaStore catalog identifier. The [TOML configuration](lua/plugins/lang/toml.lua)
+loads TOML matches from SchemaStore.nvim into Taplo’s native cache at startup.
+Taplo fetches matching schemas on demand. On normal exit, Neovim saves eligible
+HTTPS entries for seven days under `stdpath("cache")/taplo`. Local schemas stay
+in the temporary workspace. Taplo retries expired entries over the network
+before falling back to the saved copy.
 
 Neovim’s Node.js provider is disabled. If you use Python remote plugins,
 check `python3_host_prog` in [options.lua](lua/config/options.lua).

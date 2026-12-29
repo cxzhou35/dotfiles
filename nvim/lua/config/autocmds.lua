@@ -73,52 +73,18 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-local function markdown_enter()
-  local line = vim.api.nvim_get_current_line()
-  local row, col = unpack(vim.api.nvim_win_get_cursor(0))
-  if col ~= #line then
-    return
-  end
-
-  local prefix, text = line:match("^([%s>]*)(.*)$")
-  local marker = text:match("^%d+[.)]%s+") or text:match("^[-+*]%s+")
-  local quote = prefix:find(">")
-  if not marker and not quote then
-    return
-  end
-
-  -- Only continue actual Markdown markers, not examples inside code blocks.
-  local parser = vim.treesitter.get_parser(0, "markdown")
-  if not parser then
-    return
-  end
-  parser:parse({ row - 1, row })
-  local node = vim.treesitter.get_node({ pos = { row - 1, marker and #prefix or quote - 1 }, ignore_injections = true })
-  local kind = node and node:type() or ""
-  if not (kind:match("^list_marker_") or kind == "block_quote_marker" or (quote and kind == "block_continuation")) then
-    return
-  end
-
-  -- 0<C-d> clears autoindent before restoring the exact list prefix.
-  local body = text:sub(#(marker or "") + 1)
-  local task = marker and body:match("^%[[ xX]%]%s+")
-  if body == "" or body == task then
-    return vim.keycode("<C-u>0<C-d>") .. (marker and quote and prefix or "")
-  end
-  local next_marker = (marker or ""):gsub("^%d+", function(n)
-    return tostring(tonumber(n) + 1)
-  end)
-  return vim.keycode("<CR>0<C-d>") .. prefix .. next_marker .. (task and "[ ] " or "")
-end
-
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("markdown"),
   pattern = "markdown",
   callback = function(event)
     vim.b.autoformat = false
+    vim.opt_local.formatoptions:append("r") -- Continue block quotes with native Markdown settings.
     vim.keymap.set("i", "<CR>", function()
-      return markdown_enter() or MiniPairs.cr()
-    end, { buffer = event.buf, expr = true, replace_keycodes = false, desc = "Continue Markdown lists and quotes" })
+      if vim.fn.col(".") == vim.fn.col("$") and require("markdown-plus").in_list_context() then
+        return vim.keycode("<Plug>(MarkdownPlusListEnter)")
+      end
+      return MiniPairs.cr()
+    end, { buffer = event.buf, expr = true, replace_keycodes = false, desc = "Continue Markdown list" })
   end,
 })
 

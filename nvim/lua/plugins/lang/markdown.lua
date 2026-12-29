@@ -17,6 +17,15 @@ return {
     },
   },
 
+  {
+    "YousefHadder/markdown-plus.nvim",
+    ft = "markdown",
+    opts = {
+      keymaps = { enabled = false },
+      features = { table = false, headers_toc = false },
+    },
+  },
+
   -- Markdown preview
   {
     "iamcco/markdown-preview.nvim",

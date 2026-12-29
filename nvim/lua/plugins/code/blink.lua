@@ -16,6 +16,9 @@ return {
       ["<CR>"] = {
         function(cmp)
           if vim.fn.getcmdtype() == "" then
+            if vim.bo.filetype == "markdown" then
+              return cmp.accept()
+            end
             return cmp.select_and_accept()
           end
         end,
@@ -25,6 +28,11 @@ return {
     completion = {
       list = {
         cycle = { from_top = true },
+        selection = {
+          preselect = function()
+            return vim.bo.filetype ~= "markdown"
+          end,
+        },
       },
       menu = {
         enabled = true,

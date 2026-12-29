@@ -1,3 +1,8 @@
+local nx = { "n", "x" }
+local function md(key, action, desc, mode)
+  return { "<leader>M" .. key, "<Plug>(MarkdownPlus" .. action .. ")", desc = desc, ft = "markdown", mode = mode or "n" }
+end
+
 return {
   {
     "nvim-treesitter/nvim-treesitter",
@@ -22,7 +27,96 @@ return {
     ft = "markdown",
     opts = {
       keymaps = { enabled = false },
-      features = { table = false, headers_toc = false },
+      links = { smart_paste = { enabled = true } },
+    },
+    keys = {
+      { "<A-CR>", "<Plug>(MarkdownPlusListShiftEnter)", mode = "i", ft = "markdown", desc = "Continue List Item" },
+      md("lx", "ToggleCheckbox", "Toggle Checkbox", nx),
+      md("lt", "ToggleListTask", "Task List", nx),
+      md("lu", "ToggleListUnordered", "Unordered List", nx),
+      md("ln", "ToggleListOrdered", "Numbered List", nx),
+      md("lc", "ToggleListClear", "Clear List Markers", nx),
+      md("lr", "RenumberLists", "Renumber Lists"),
+      md("lo", "NewListItemBelow", "New Item Below"),
+      md("lO", "NewListItemAbove", "New Item Above"),
+
+      md("fb", "Bold", "Bold", nx),
+      md("fi", "Italic", "Italic", nx),
+      md("fs", "Strikethrough", "Strikethrough", nx),
+      md("fc", "Code", "Inline Code", nx),
+      md("fh", "Highlight", "Highlight", nx),
+      md("fu", "Underline", "Underline", nx),
+      md("fx", "ClearFormatting", "Clear Formatting", nx),
+
+      md("ul", "InsertLink", "Insert Link"),
+      md("ul", "SelectionToLink", "Link Selection", "x"),
+      md("ue", "EditLink", "Edit Link"),
+      md("ua", "AutoLinkURL", "Convert URL to Link"),
+      md("up", "SmartPaste", "Paste URL with Page Title"),
+      md("ur", "ConvertToReference", "Convert to Reference Link"),
+      md("ui", "ConvertToInline", "Convert to Inline Link"),
+
+      md("cc", "CodeBlockInsert", "Insert or Wrap Code Block", nx),
+      md("cl", "CodeBlockChangeLanguage", "Change Language"),
+      md("cn", "CodeBlockNext", "Next Code Block"),
+      md("cp", "CodeBlockPrev", "Previous Code Block"),
+
+      md("qq", "ToggleQuote", "Toggle Blockquote", nx),
+      md("qi", "InsertCallout", "Insert or Wrap Callout", nx),
+      md("qt", "ToggleCalloutType", "Change Callout Type"),
+      md("qc", "ConvertToCallout", "Quote to Callout"),
+      md("qb", "ConvertToBlockquote", "Callout to Quote"),
+
+      md("h1", "Header1", "Heading 1"),
+      md("h2", "Header2", "Heading 2"),
+      md("h3", "Header3", "Heading 3"),
+      md("h4", "Header4", "Heading 4"),
+      md("h5", "Header5", "Heading 5"),
+      md("h6", "Header6", "Heading 6"),
+      md("h+", "PromoteHeader", "Promote Heading"),
+      md("h-", "DemoteHeader", "Demote Heading"),
+      md("ht", "GenerateTOC", "Generate Table of Contents"),
+      md("hu", "UpdateTOC", "Update Table of Contents"),
+      md("ho", "OpenTocWindow", "Open Outline"),
+
+      md("tc", "TableCreate", "Create Table"),
+      md("tf", "TableFormat", "Format Table"),
+      md("ta", "TableToggleCellAlignment", "Cycle Alignment"),
+      md("te", "TableEditCell", "Edit Cell"),
+      md("tt", "TableTranspose", "Transpose Table"),
+      md("tir", "TableInsertRowBelow", "Row Below"),
+      md("tiR", "TableInsertRowAbove", "Row Above"),
+      md("tic", "TableInsertColumnRight", "Column Right"),
+      md("tiC", "TableInsertColumnLeft", "Column Left"),
+      md("tdr", "TableDeleteRow", "Delete Row"),
+      md("tdc", "TableDeleteColumn", "Delete Column"),
+      md("tsa", "TableSortAscending", "Ascending"),
+      md("tsd", "TableSortDescending", "Descending"),
+      md("tvi", "TableFromCSV", "CSV to Table"),
+      md("tvx", "TableToCSV", "Table to CSV"),
+    },
+  },
+
+  {
+    "folke/which-key.nvim",
+    opts = {
+      spec = {
+        {
+          mode = nx,
+          { "<leader>M", group = "Markdown" },
+          { "<leader>Ml", group = "Lists & Tasks" },
+          { "<leader>Mf", group = "Formatting" },
+          { "<leader>Mu", group = "Links" },
+          { "<leader>Mc", group = "Code Blocks" },
+          { "<leader>Mq", group = "Quotes & Callouts" },
+        },
+        { "<leader>Mh", group = "Headings & TOC" },
+        { "<leader>Mt", group = "Tables" },
+        { "<leader>Mti", group = "Insert" },
+        { "<leader>Mtd", group = "Delete" },
+        { "<leader>Mts", group = "Sort" },
+        { "<leader>Mtv", group = "CSV" },
+      },
     },
   },
 

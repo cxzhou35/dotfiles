@@ -10,106 +10,39 @@ end
 return {
   {
     "folke/snacks.nvim",
+    opts = {
+      picker = {
+        sources = {
+          icons = {
+            actions = { copy_icon = { action = "yank", reg = "+" } },
+            win = {
+              input = {
+                keys = {
+                  ["<c-y>"] = { "copy_icon", mode = { "n", "i" } },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    -- stylua: ignore
     keys = {
-      {
-        ";b",
-        function()
-          Snacks.picker.buffers()
-        end,
-        desc = "Buffers",
-      },
-      {
-        ";h",
-        function()
-          Snacks.picker.command_history()
-        end,
-        desc = "Command History",
-      },
-      {
-        ";k",
-        function()
-          Snacks.picker.keymaps()
-        end,
-        desc = "Key Maps",
-      },
-      {
-        ";f",
-        function()
-          Snacks.picker.files({ hidden = true })
-        end,
-        desc = "Find Files (Root Dir)",
-      },
-      {
-        ";s",
-        function()
-          Snacks.picker.icons()
-        end,
-        desc = "Icons",
-      },
-      {
-        ";w",
-        function()
-          Snacks.picker.grep_word()
-        end,
-        desc = "Grep Words",
-      },
-      {
-        ";o",
-        function()
-          Snacks.picker.recent()
-        end,
-        desc = "Recent",
-      },
-      {
-        ";r",
-        function()
-          Snacks.picker.grep()
-        end,
-        desc = "Search for a string in your current working directory",
-      },
-      {
-        ";e",
-        function()
-          Snacks.picker.diagnostics_buffer()
-        end,
-        desc = "Document Diagnostics",
-      },
-      {
-        ";x",
-        function()
-          Snacks.picker.qflist()
-        end,
-        desc = "Quickfix List",
-      },
-      {
-        ";;",
-        function()
-          Snacks.picker.resume()
-        end,
-        desc = "Resume the previous picker",
-      },
-      {
-        ";c",
-        function()
-          Snacks.picker.colorschemes()
-        end,
-        desc = "Colorschemes",
-      },
-      {
-        ";u",
-        function()
-          Snacks.picker.undo()
-        end,
-        desc = "Undo History",
-      },
-      {
-        ";v",
-        function()
-          Snacks.picker.grep_word()
-        end,
-        desc = "Visual Grep",
-        mode = { "n", "v", "x" },
-      },
+      { ";b", "<leader>fb", remap = true, desc = "Buffers" },
+      { ";h", "<leader>sc", remap = true, desc = "Command History" },
+      { ";k", "<leader>sk", remap = true, desc = "Key Maps" },
+      { ";s", "<leader>si", remap = true, desc = "Icons" },
+      { "<leader>ni", "<leader>si", remap = true, desc = "Icons" },
+      { ";e", "<leader>sD", remap = true, desc = "Document Diagnostics" },
+      { ";x", "<leader>sq", remap = true, desc = "Quickfix List" },
+      { ";;", "<leader>sR", remap = true, desc = "Resume Picker" },
+      { ";c", "<leader>uC", remap = true, desc = "Colorschemes" },
+      { ";u", "<leader>su", remap = true, desc = "Undo History" },
+      { ";w", ";v", remap = true, desc = "Grep Words" },
+      { ";v", function() Snacks.picker.grep_word() end, mode = { "n", "v" }, desc = "Visual Grep" },
+      { ";f", function() Snacks.picker.files({ hidden = true }) end, desc = "Find Files (Root Dir)" },
+      { ";o", function() Snacks.picker.recent() end, desc = "Recent" },
+      { ";r", function() Snacks.picker.grep() end, desc = "Grep in Current Directory" },
       {
         "<C-f>",
         function()
@@ -118,13 +51,6 @@ return {
             cmd = vim.fn.executable("fd") == 1 and "fd" or nil,
             hidden = true,
             ignored = true,
-            follow_file = true,
-            focus = "list",
-            git_status = true,
-            git_untracked = true,
-            jump = {
-              close = true,
-            },
             layout = {
               preset = "dropdown",
               preview = false,
@@ -139,13 +65,9 @@ return {
                   ["h"] = "explorer_up",
                   ["."] = "toggle_hidden",
                   ["o"] = "explorer_open",
-                  ["r"] = "explorer_rename",
                   ["y"] = "explorer_copy",
-                  ["d"] = "explorer_del",
-                  ["m"] = "explorer_move",
                   ["<PageUp>"] = "preview_scroll_up",
                   ["<PageDown>"] = "preview_scroll_down",
-                  ["/"] = "toggle_focus",
                 },
               },
             },

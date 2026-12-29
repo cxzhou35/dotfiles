@@ -148,7 +148,14 @@ The files under config will be **automatically loaded at the appropriate time**,
 
 #### LSP
 
-#### Telescope
+| Keymap | Description |
+| --- | --- |
+| `gd` / `gp` | Go to definition / preview definition |
+| `gf` / `go` | References and implementations / symbol outline |
+| `ga` / `gR` | Code actions / rename |
+| `gh` or `<leader>k` | Show hover documentation |
+| `<leader>gh` | Focus hover documentation |
+| `gl` / `gj` / `gk` | Line diagnostics / next / previous diagnostic |
 
 #### Sourround
 
@@ -170,7 +177,16 @@ For more detailed keymaps, please refer to [nvim-surround](https://github.com/ky
 
 #### Flash
 
-#### Neo-tree
+#### Snacks Explorer and Picker
+
+| Keymap | Description |
+| --- | --- |
+| `<C-e>` / `<leader>e` | Project sidebar |
+| `<C-f>` | File browser in the current buffer’s directory |
+| `o` / `t` / `O` | Open in a split, a tab, or the system app from the sidebar |
+| `n` / `Y` / `h` | Create a directory, copy a path, or toggle hidden files in the sidebar |
+| `;s` / `<leader>ni` | Find icons and copy with `<C-y>` |
+| `<leader>I` | Toggle the current window’s filename bar |
 
 #### Trouble
 

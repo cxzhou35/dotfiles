@@ -47,7 +47,10 @@
   },
   "class": {
     "prefix": "class",
-    "body": ["class ${1:classname}(${2:object}):", "\t${3:pass}"],
+    "body": [
+      "class ${1:classname}(${2:object}):",
+      "\t${3:pass}"
+    ],
     "description": "Code snippet for a class definition"
   },
   "New class": {
@@ -92,18 +95,13 @@
   },
   "if/else": {
     "prefix": "if/else",
-    "body": ["if ${1:condition}:", "\t${2:pass}", "else:", "\t${3:pass}"],
+    "body": [
+      "if ${1:condition}:",
+      "\t${2:pass}",
+      "else:",
+      "\t${3:pass}"
+    ],
     "description": "Code snippet for an if statement with else"
-  },
-  "elif": {
-    "prefix": "elif",
-    "body": ["elif ${1:expression}:", "\t${2:pass}"],
-    "description": "Code snippet for an elif"
-  },
-  "else": {
-    "prefix": "else",
-    "body": ["else:", "\t${1:pass}"],
-    "description": "Code snippet for an else"
   },
   "for": {
     "prefix": "for",
@@ -127,7 +125,12 @@
   },
   "while/else": {
     "prefix": "while/else",
-    "body": ["while ${1:expression}:", "\t${2:pass}", "else:", "\t${3:pass}"],
+    "body": [
+      "while ${1:expression}:",
+      "\t${2:pass}",
+      "else:",
+      "\t${3:pass}"
+    ],
     "description": "Code snippet for a while loop with else"
   },
   "try:except:": {
@@ -150,20 +153,10 @@
     "body": "try:\n\t${1:pass}\nexcept ${2:Exception} as ${3:e}:\n\t${4:raise $3}\nfinally:\n\t${5:pass}$0",
     "description": "Code Snippet for a try/except/finally."
   },
-  "with": {
-    "prefix": "with",
-    "body": ["with ${1:expression} as ${2:target}:", "\t${3:pass}"],
-    "description": "Code snippet for a with statement"
-  },
   "self": {
     "prefix": ".",
     "body": "self.$0",
     "description": "Shortend snippet to reference the self property in an object."
-  },
-  "__magic__": {
-    "prefix": "__",
-    "body": "__${1:init}__$0",
-    "description": "Code snippet to create magic methods."
   },
   "if __name__ == \"__main__\"": {
     "prefix": "ifmain",

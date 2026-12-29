@@ -76,6 +76,7 @@ opt.wildignore = {
 
 -- Keep LazyVim picker integrations on Snacks.
 g.lazyvim_picker = "snacks"
+g.lazyvim_explorer = "snacks"
 
 -- Disable the intro and search-count messages.
 opt.shortmess:append("s")

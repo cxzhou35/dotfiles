@@ -34,20 +34,6 @@ return {
         desc = "Git Blame Line",
       },
       {
-        "<leader>gs",
-        function()
-          Snacks.picker.git_status()
-        end,
-        desc = "Git Status",
-      },
-      {
-        "<leader>gd",
-        function()
-          Snacks.picker.git_diff()
-        end,
-        desc = "Git Diff(Hunks)",
-      },
-      {
         ";l",
         function()
           Snacks.lazygit()

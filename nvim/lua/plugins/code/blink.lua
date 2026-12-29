@@ -71,15 +71,28 @@ return {
     },
     sources = {
       providers = {
-        -- lsp = { async = true, score_offset = 0 },
         snippets = {
           score_offset = 0,
+          -- Global and filetype collections can contribute the same snippet.
+          transform_items = function(_, items)
+            local seen = {}
+            return vim.tbl_filter(function(item)
+              local key = item.label .. "\0" .. item.insertText
+              if seen[key] then
+                return false
+              end
+              seen[key] = true
+              return true
+            end, items)
+          end,
           opts = {
             friendly_snippets = true,
             search_paths = { vim.fn.stdpath("config") .. "/snippets" },
             global_snippets = { "all" },
-            extended_filetypes = {},
-            ignored_filetypes = {},
+            -- Load global templates once, before variables such as UUID expand.
+            filter_snippets = function(ft, file)
+              return ft == "all" or not vim.endswith(file, "/snippets/global.json")
+            end,
             should_show_items = function(ctx)
               return ctx.trigger.initial_kind ~= "trigger_character"
             end,

@@ -4,27 +4,11 @@ return {
     keys = {
       { "<leader>i", "<cmd>ToggleAlternate<CR>", desc = "Toggle Alternate" },
     },
-    opts = {
-      alternates = {
-        ["true"] = "false",
-        ["True"] = "False",
-        ["false"] = "true",
-        ["False"] = "True",
-        ["TRUE"] = "FALSE",
-        ["yes"] = "no",
-        ["Yes"] = "No",
-        ["YES"] = "NO",
-        ["1"] = "0",
-        ["<"] = ">",
-        ["("] = ")",
-        ["["] = "]",
-        ["{"] = "}",
-        ['"'] = "'",
-        ['""'] = "''",
-        ["+"] = "-",
-        ["=="] = "!=",
-      },
-    },
+    opts = function()
+      local cycles = vim.deepcopy(require("alternate-toggler.defaults"))
+      cycles[#cycles + 1] = { "yes", "no" }
+      return { alternates = cycles }
+    end,
   },
   { "tpope/vim-repeat", event = "VeryLazy" },
   { "max397574/better-escape.nvim", event = "InsertEnter", opts = { timeout = 100 } },

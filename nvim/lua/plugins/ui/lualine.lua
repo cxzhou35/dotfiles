@@ -114,7 +114,7 @@ return {
           },
         },
       },
-      extensions = { "neo-tree", "lazy" },
+      extensions = { "lazy" },
     }
     return opts
   end,

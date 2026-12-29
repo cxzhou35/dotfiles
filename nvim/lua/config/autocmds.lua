@@ -49,16 +49,6 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "WinLeave" }, {
   end,
 })
 
--- Disable foldcolumn and statuscolumn in Lspsaga outline.
-vim.api.nvim_create_autocmd("FileType", {
-  group = augroup("lspsaga_outline"),
-  pattern = "sagaoutline",
-  callback = function()
-    vim.opt_local.foldcolumn = "0"
-    vim.opt_local.statuscolumn = ""
-  end,
-})
-
 -- Override LazyVim's text defaults with the preferred local behavior.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("text_overrides"),

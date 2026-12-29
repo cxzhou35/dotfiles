@@ -122,7 +122,7 @@ return {
       "txt",
       "alpha",
       "dashboard",
-      "neo-tree",
+      "snacks_picker_list",
       "Trouble",
       "lazy",
       "terminal",

@@ -1,6 +1,6 @@
 return {
   "mason-org/mason.nvim",
-  keys = { { "<leader>m", "<cmd>Mason<cr>", desc = "Mason" } },
+  keys = { { "<leader>m", "<leader>cm", remap = true, desc = "Mason" } },
   opts = function(_, opts)
     -- LazyVim handles LSP installation and already lists stylua and shfmt.
     vim.list_extend(opts.ensure_installed, { "black", "isort", "mypy", "prettier", "prettierd", "tex-fmt" })

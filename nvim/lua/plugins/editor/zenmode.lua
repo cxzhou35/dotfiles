@@ -19,16 +19,11 @@ return {
         width = 120,
         minimal = true,
         wo = {
+          winbar = "",
           number = true,
           relativenumber = true,
         },
       },
-      on_open = function()
-        require("incline").disable()
-      end,
-      on_close = function()
-        require("incline").enable()
-      end,
       zoom = {
         toggles = {},
         show = { statusline = true, tabline = true },

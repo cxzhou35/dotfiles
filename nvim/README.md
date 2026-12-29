@@ -1,143 +1,130 @@
 # Neovim
 
-Here is my Neovim configuration based on [LazyVim](https://github.com/LazyVim/LazyVim). [![Stars](https://img.shields.io/github/stars/cxzhou35/Awesome-neovim.svg?label=Stars&style=social)](https://github.com/cxzhou35/Awesome-neovim)
+This [dotfiles](../README.md) package builds on [LazyVim](https://github.com/LazyVim/LazyVim).
+It uses Snacks for file browsing and search, blink.cmp for completion,
+and Markdown Plus for editing lists, links and tables.
+Catppuccin Mocha is the default theme.
 
-## Table of contents
+[Installation](#installation) · [Language tools](#language-tools) ·
+[Maintenance](#maintenance) · [Configuration files](#configuration-files) ·
+[Keymaps](#keymaps)
 
-<!--toc:start-->
-- [📂 File Structure](#file-structure)
-- [⚡️ Requirements](#requirements) · [Optional Tools](#optional-tools)
-- [🛠️ Installation](#installation)
-- [✨ Features](#features)
-- [⌨️ Keymaps](#keymaps)
-  - [Markdown](#markdown)
-  - [Movement](#movement) · [Buffers and windows](#buffers-and-windows)
-  - [LSP](#lsp) · [Surround](#surround) · [Flash](#flash)
-  - [Snacks Explorer and Picker](#snacks-explorer-and-picker) · [Trouble](#trouble)
-- [📖 Wiki](#wiki)
-<!--toc:end-->
-
-## File Structure
-
-The files under config will be **automatically loaded at the appropriate time**, so you don't need to require those files manually.
-
-<details>
-<summary>Click to toggle contents of whole file structure</summary>
-
-```sh
-~/.config/neovim/
-├── lua
-│   ├── config               # neovim modules
-│   │   ├── autocmds.lua
-│   │   ├── icons.lua
-│   │   ├── keymaps.lua
-│   │   ├── lazy.lua
-│   │   └── options.lua
-│   ├── plugins              # plugin configs
-│   │   ├── code
-│   │   ├── colorscheme
-│   │   ├── disabled.lua
-│   │   ├── editor
-│   │   ├── ui
-│   │   └── utils
-│   └── utils                # filetype settings
-│       ├── init.lua
-│       └── latex.lua
-├── luasnip                  # code snippets
-│   ├── all.lua
-│   ├── lua.lua
-│   ├── markdown
-│   │   ├── math.lua
-│   │   └── text.lua
-│   └── tex
-│       ├── completion.lua
-│       ├── font.lua
-│       ├── greek-letter.lua
-│       ├── matrix.lua
-│       └── ...
-└── init.lua
-```
-
-</details>
-
-## Requirements
-
-- [Neovim](https://github.com/neovim/neovim/releases): Neovim >= 0.8.0 (needs to be built with LuaJIT).
-- [Git](https://git-scm.com/): Git >= 2.19.0 (for partial clones support).
-- [Lazy.nvim](https://github.com/LazyVim/LazyVim): 💤 A modern plugin manager for Neovim.
-- [Nerd Fonts](https://www.nerdfonts.com/font-downloads): Iconic font aggregator, collection, and patcher.
-- [Python integration](https://neovim.io/doc/user/provider.html#provider-nodejs): To use python remote-plugins with Neovim.
-
-    ```python
-    python3 -m pip install --user pynvim
-    python3 -m pip install --user neovim
-    ```
-
-- [Node.js integration](https://neovim.io/doc/user/provider.html#provider-python): To use javascript remote-plugins with Neovim.
-
-    ```sh
-    npm install -g neovim
-    ```
-
-- A terminal that support true color and undercurl:
-  - kitty **(Linux & Macos)**
-  - wezterm **(Linux, Macos & Windows)**
-  - alacritty **(Linux, Macos & Windows)**
-  - iterm2 **(Macos)**
-
-> **Note**
->
-> Once you have installed all the necessary requirements, relaunch Neovim and type `:checkhealth` to ensure that your system is up-to-date.
-
-### Optional Tools
-
-- [Btop](https://github.com/aristocratos/btop): A monitor of resources.
-- [Lazygit](https://github.com/jesseduffield/lazygit): Simple terminal UI for git commands.
-- [Ranger](https://github.com/ranger/ranger): A VIM-inspired filemanager for the console.
-- [Ripgrep](https://github.com/BurntSushi/ripgrep): A line-oriented search tool.
+**Shortcut reference** · [Markdown](#markdown) · [Movement](#movement) ·
+[Buffers and windows](#buffers-and-windows) · [LSP](#lsp) ·
+[Surround](#surround) · [Flash](#flash) ·
+[Snacks](#snacks-explorer-and-picker) · [Trouble](#trouble)
 
 ## Installation
 
-1. Make a backup of your current Neovim files:
+### Prepare macOS
 
-    ```sh
-    # required
-    mv ~/.config/nvim ~/.config/nvim.bak
-    # optional but recommended
-    mv ~/.local/share/nvim ~/.local/share/nvim.bak
-    mv ~/.local/state/nvim ~/.local/state/nvim.bak
-    mv ~/.cache/nvim ~/.cache/nvim.bak
-    ```
+For Neovim alone, install the following tools with Homebrew. The full
+[machine setup](../setup/SETUP.md) also installs unrelated apps and packages.
 
-2. Clone the repo:
+```sh
+brew install git stow neovim tree-sitter-cli ripgrep fd
+```
 
-    ```sh
-    git clone https://github.com/cxzhou35/Awesome-neovim.git ~/.config/nvim
-    
-    git checkout lazy
-    # remove git folder
-    rm -rf ~/.config/nvim/.git
-    ```
+The [locked Tree-sitter plugin](https://github.com/nvim-treesitter/nvim-treesitter/blob/e289100ff98969e118c702199d88b764ce9e7fdf/README.md#requirements)
+requires Neovim 0.12 or newer, Tree-sitter CLI 0.26.1 or newer, a C compiler,
+`tar` and `curl`. Run `xcode-select --install` if the Command Line Tools
+are missing. Use a Nerd Font in your terminal to display icons.
 
-3. Install **Plugins**: Relaunch Neovim and type `:Lazy` to sync all plugins.
+Before first launch, make sure Node.js with npm and Python 3 with pip and
+venv are available for Mason to install language tools. If both are missing,
+run `brew install node python`.
 
-4. Install **LSP Server**: Relaunch Neovim and type `:LspInstall [server]` to install corresponding LSP server.
+### Link the configuration
 
-    > You can learn more about LSP servers [here](https://microsoft.github.io/language-server-protocol/implementors/servers/).
+If you already have the dotfiles checkout, skip the clone and run the next
+steps from its root.
 
-5. Install **Treesitter**: Relaunch Neovim and type `:TSInstall [language]` to install corresponding Treesitter supported-language.
+```sh
+mkdir -p "$HOME/Github"
+git clone https://github.com/cxzhou35/dotfiles.git "$HOME/Github/dotfiles"
+```
 
-    > You can learn more about Treesitter supported-languages [here](https://github.com/nvim-treesitter/nvim-treesitter#supported-languages).
+```sh
+cd "$HOME/Github/dotfiles"
+bash setup/restow.sh --dry-run nvim
+```
 
-6. Start Neovim!
+The [restow script](../setup/restow.sh) targets
+`${XDG_CONFIG_HOME:-$HOME/.config}/nvim`. If the directory is missing, the
+preview only reports that it would create it. If Stow reports conflicts, close
+Neovim and back up the conflicting files outside the target before retrying.
+Keep your existing data, state and cache directories.
 
-## Features
+```sh
+bash setup/restow.sh nvim
+nvim
+```
 
-- 🔥 Transform your Neovim into a full-fledged IDE
-- 💤 Easily customize and extend your config with lazy.nvim
-- 🚀 Blazingly fast
-- 🧹 Sane default settings for options, autocmds, and keymaps
-- 📦 Comes with a wealth of plugins pre-configured and ready to use
+Keep the `nvim` argument to limit Stow to this package. Leave the checkout
+in place because Stow links its files into the configuration directory.
+
+### First launch
+
+Let lazy.nvim download the plugins, then restart Neovim. Run `:Lazy restore`
+to match the committed [plugin lockfile](lazy-lock.json) and restart after
+any changes. Mason tools and Tree-sitter parsers have separate versions.
+
+Run `:echo resolve($MYVIMRC)` to confirm the path ends in
+`dotfiles/nvim/init.lua`. Open a Markdown file, press `Space M` and pause
+to check that which-key lists the Markdown actions.
+
+## Language tools
+
+LazyVim manages language servers through Mason. The [Mason configuration](lua/plugins/code/mason.lua)
+skips tools already available on `PATH` when building its install list.
+The CSS, HTML, JSON and TOML server settings also check for local executables.
+Open a file of the relevant type before checking `:checkhealth vim.lsp`
+and `:ConformInfo`.
+
+| Files | Language support and formatting |
+| --- | --- |
+| Python | BasedPyright for LSP. Conform runs Black, then isort. |
+| JavaScript, TypeScript, CSS and HTML | Conform uses the first available formatter, `prettierd` or `prettier`. For JS and TS, `ts_ls` needs a Git project root. |
+| Markdown | Marksman provides LSP features. Automatic formatting is disabled. See [Markdown shortcuts](#markdown). |
+| Lua, shell and TOML | Conform uses `stylua`, `shfmt` and `taplo` respectively. |
+| C and C++ | Install `clang-format` separately for formatting. |
+| TeX | VimTeX uses `latexmk` and Skim on macOS. Conform uses `tex-fmt`. |
+
+Neovim’s Node.js provider is disabled. If you use Python remote plugins,
+check `python3_host_prog` in [options.lua](lua/config/options.lua).
+It points to `/opt/homebrew/bin/python3.11` and needs `pynvim` in that
+interpreter.
+
+For the optional Yazi (`;y`) and Lazygit (`;l`) shortcuts, run
+`brew install yazi lazygit`.
+
+## Maintenance
+
+Run `git pull --ff-only` from the dotfiles root. Edits to linked files take
+effect on restart. Rerun `bash setup/restow.sh nvim` if the set of linked
+files changes. After a lockfile update, run `:Lazy restore`. If Tree-sitter
+changed, restart Neovim and run `:TSUpdate`.
+
+| Command | When to use it |
+| --- | --- |
+| `:Lazy` / `:Lazy check` | Inspect plugins or check for updates manually. Automatic update checks are disabled. |
+| `:Mason` | Inspect installed language servers, formatters and linters. |
+| `:TSInstall markdown markdown_inline` / `:TSUpdate` | Install missing Markdown parsers or update installed parsers. |
+| `:checkhealth` | Diagnose missing executables, providers and plugin dependencies. |
+
+## Configuration files
+
+Paths are relative to the `nvim` package.
+
+| File or directory | What to change |
+| --- | --- |
+| [init.lua](init.lua) and [lua/config/lazy.lua](lua/config/lazy.lua) | Startup, lazy.nvim bootstrap and plugin imports. |
+| `lua/config/` | [Options](lua/config/options.lua), [keymaps](lua/config/keymaps.lua) and [autocommands](lua/config/autocmds.lua). |
+| `lua/plugins/code/` | [LSP](lua/plugins/code/lsp.lua), [Mason](lua/plugins/code/mason.lua), [formatters](lua/plugins/code/formatter.lua), [completion](lua/plugins/code/blink.lua) and [parsers](lua/plugins/code/treesitter.lua). |
+| `lua/plugins/lang/` | Filetype settings, including [Markdown](lua/plugins/lang/markdown.lua), [Python](lua/plugins/lang/python.lua) and [TeX](lua/plugins/lang/tex.lua). |
+| `lua/plugins/{colorscheme,editor,ui,utils}/` | Themes, editor actions, interface and utility plugins. |
+| [snippets/package.json](snippets/package.json) | VS Code snippet definitions under `snippets/user/` and `snippets/snippets/`. |
+| [stylua.toml](stylua.toml) and `rules/` | Lua formatting and language-specific rule files. |
 
 ## Keymaps
 
@@ -360,8 +347,3 @@ the absolute path, and `Ctrl+l` clears the filter. In the dropdown,
 | `Space xt` / `Space xT` | Open TODOs / toggle the filtered TODO, FIX and FIXME list. |
 | `Space xq` / `Space xQ` | Open / toggle the quickfix list. |
 | `Space xl` | Toggle the location list. |
-
-## Wiki
-
-📝 TODO
-

@@ -2,7 +2,7 @@ return {
   "catppuccin/nvim",
   lazy = false,
   name = "catppuccin",
-  priority = 1000,
+  priority = 10001, -- Set up the plugin before LazyVim selects the same-named colorscheme.
   opts = {
     flavour = "mocha", -- Can be one of: latte, frappe, macchiato, mocha
     background = { light = "latte", dark = "mocha" },
@@ -99,8 +99,4 @@ return {
       }
     end,
   },
-  config = function(_, opts)
-    require("catppuccin").setup(opts)
-    vim.cmd.colorscheme("catppuccin")
-  end,
 }

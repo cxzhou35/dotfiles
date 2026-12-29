@@ -1,22 +1,11 @@
 return {
   {
-    "nvim-treesitter/nvim-treesitter",
-    opts = function(_, opts)
-      if type(opts.ensure_installed) == "table" then
-        vim.list_extend(opts.ensure_installed, { "css", "javascript", "scss" })
-      end
-    end,
-  },
-
-  {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
         cssls = { mason = vim.fn.executable("vscode-css-language-server") == 0 },
         tailwindcss = {},
         ts_ls = {
-          root_markers = { ".git" },
-          single_file_support = false,
           settings = {
             typescript = {
               inlayHints = {

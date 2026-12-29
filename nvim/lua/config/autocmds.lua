@@ -23,7 +23,9 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("InsertLeave", {
   group = augroup("disable_paste"),
   callback = function()
-    vim.opt.paste = false
+    if vim.o.paste then
+      vim.o.paste = false
+    end
   end,
 })
 
@@ -32,10 +34,9 @@ local cursorline_group = augroup("active_cursorline")
 vim.api.nvim_create_autocmd({ "InsertLeave", "WinEnter" }, {
   group = cursorline_group,
   callback = function()
-    local ok, cursorline = pcall(vim.api.nvim_win_get_var, 0, "auto-cursorline")
-    if ok and cursorline then
+    if vim.w.auto_cursorline then
       vim.wo.cursorline = true
-      vim.api.nvim_win_del_var(0, "auto-cursorline")
+      vim.w.auto_cursorline = nil
     end
   end,
 })
@@ -43,7 +44,7 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "WinLeave" }, {
   group = cursorline_group,
   callback = function()
     if vim.wo.cursorline then
-      vim.api.nvim_win_set_var(0, "auto-cursorline", true)
+      vim.w.auto_cursorline = true
       vim.wo.cursorline = false
     end
   end,
@@ -73,11 +74,19 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Keep prose and commented JSON unchanged on save, even when jsonls is attached.
+vim.api.nvim_create_autocmd("FileType", {
+  group = augroup("disable_autoformat"),
+  pattern = { "markdown", "jsonc" },
+  callback = function(event)
+    vim.b[event.buf].autoformat = false
+  end,
+})
+
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("markdown"),
   pattern = "markdown",
   callback = function(event)
-    vim.b.autoformat = false
     vim.opt_local.formatoptions:append("r") -- Continue block quotes with native Markdown settings.
     vim.keymap.set("i", "<CR>", function()
       if vim.fn.col(".") == vim.fn.col("$") and require("markdown-plus").in_list_context() then

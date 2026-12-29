@@ -12,7 +12,6 @@ return {
     options = {
       mode = "buffers",
       separator_style = "thin",
-      always_show_bufferline = false,
       view = "multiwindow",
       themable = true,
 
@@ -45,25 +44,6 @@ return {
           separator = false,
         },
       },
-
-      diagnostics = "nvim_lsp",
-      diagnostics_indicator = function(_, _, diag)
-        local icons = require("lazyvim.config").icons.diagnostics
-        local ret = (diag.error and icons.Error .. diag.error .. " " or "")
-          .. (diag.warning and icons.Warn .. diag.warning or "")
-        return vim.trim(ret)
-      end,
     },
   },
-  config = function(_, opts)
-    require("bufferline").setup(opts)
-    -- Fix bufferline when restoring a session
-    vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete" }, {
-      callback = function()
-        vim.schedule(function()
-          pcall(nvim_bufferline)
-        end)
-      end,
-    })
-  end,
 }

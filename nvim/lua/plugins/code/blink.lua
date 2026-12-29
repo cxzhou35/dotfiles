@@ -1,8 +1,5 @@
 return {
   "saghen/blink.cmp",
-  dependencies = {
-    { "rafamadriz/friendly-snippets" },
-  },
   version = "1.*",
   event = "InsertEnter",
   opts = {
@@ -42,7 +39,6 @@ return {
           columns = {
             { "label", "label_description", gap = 1 },
             { "kind_icon", "kind" },
-            -- { "source_name" },
           },
           treesitter = { "lsp" },
         },
@@ -60,15 +56,7 @@ return {
       enabled = true,
       window = { border = "single" },
     },
-    cmdline = {
-      -- disable cmdline for speed and performance
-      enabled = false,
-      completion = {
-        menu = {
-          auto_show = true,
-        },
-      },
-    },
+    cmdline = { enabled = false },
     fuzzy = {
       sorts = {
         "exact",
@@ -79,8 +67,21 @@ return {
     },
     sources = {
       providers = {
+        -- Include buffer words alongside LSP results, except on triggers like ".".
+        lsp = {
+          fallbacks = function(ctx)
+            return ctx.trigger.initial_kind == "trigger_character" and { "buffer" } or {}
+          end,
+        },
         snippets = {
           score_offset = 0,
+          -- Keep the standalone Python "." snippet without shadowing object members.
+          should_show_items = function(ctx)
+            if vim.bo[ctx.bufnr].filetype ~= "python" or ctx.trigger.initial_character ~= "." then
+              return true
+            end
+            return not ctx.line:sub(1, ctx.cursor[2]):match("%S%.[%w_]*$")
+          end,
           -- Global and filetype collections can contribute the same snippet.
           transform_items = function(_, items)
             local seen = {}
@@ -101,9 +102,6 @@ return {
             filter_snippets = function(ft, file)
               return ft == "all" or not vim.endswith(file, "/snippets/global.json")
             end,
-            should_show_items = function(ctx)
-              return ctx.trigger.initial_kind ~= "trigger_character"
-            end,
           },
         },
         path = {
@@ -115,10 +113,9 @@ return {
         },
         buffer = {
           opts = {
-            -- or (recommended) filter to only "normal" buffers
             get_bufnrs = function()
               return vim.tbl_filter(function(bufnr)
-                return vim.bo[bufnr].buftype == ""
+                return vim.api.nvim_buf_is_loaded(bufnr) and vim.bo[bufnr].buftype == ""
               end, vim.api.nvim_list_bufs())
             end,
           },

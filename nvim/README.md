@@ -84,7 +84,8 @@ and `:ConformInfo`.
 | Files | Language support and formatting |
 | --- | --- |
 | Python | BasedPyright for LSP. Conform runs Black, then isort. |
-| JavaScript, TypeScript, CSS and HTML | Conform uses the first available formatter, `prettierd` or `prettier`. For JS and TS, `ts_ls` needs a Git project root. |
+| JavaScript, TypeScript, CSS and HTML | Conform tries `prettierd` before `prettier`. For JS and TS, `ts_ls` uses the project root detected by nvim-lspconfig. |
+| JSON and JSONC | `jsonls` uses SchemaStore for completion and validation. JSONC files keep their formatting on save. |
 | Markdown | Marksman provides LSP features. Automatic formatting is disabled. See [Markdown shortcuts](#markdown). |
 | Lua, shell and TOML | Conform uses `stylua`, `shfmt` and `taplo` respectively. |
 | C and C++ | Install `clang-format` separately for formatting. |

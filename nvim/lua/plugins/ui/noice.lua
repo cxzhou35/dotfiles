@@ -18,10 +18,4 @@ return {
       lsp_doc_border = true,
     },
   },
-  config = function(_, opts)
-    if vim.o.filetype == "lazy" then
-      vim.cmd([[messages clear]])
-    end
-    require("noice").setup(opts)
-  end,
 }

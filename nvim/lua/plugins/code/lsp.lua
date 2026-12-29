@@ -24,25 +24,9 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
-      diagnostics = {
-        underline = true,
-        update_in_insert = false,
-        virtual_text = {
-          spacing = 4,
-          source = "if_many",
-          prefix = "●",
-        },
-        severity_sort = true,
-      },
       inlay_hints = {
         enabled = true,
         exclude = {}, -- filetypes for which you don't want to enable inlay hints
-      },
-      codelens = {
-        enabled = false,
-      },
-      document_highlight = {
-        enabled = true,
       },
       -- LSP Server Settings
       servers = {
@@ -68,7 +52,6 @@ return {
         texlab = { enabled = false },
         pyright = { enabled = false },
         lua_ls = {
-          single_file_support = true,
           filetypes = { "lua" },
           settings = {
             Lua = {

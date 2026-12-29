@@ -3,10 +3,10 @@ return {
     "nvim-treesitter/nvim-treesitter",
     ---@type lazyvim.TSConfig
     opts = {
-      ensure_installed = { "cpp" },
+      -- LazyVim appends these to its default parsers.
+      ensure_installed = { "bibtex", "cpp", "css", "json5", "latex", "ninja", "rst", "scss" },
       install_dir = vim.fn.stdpath("data") .. "/treesitter",
-      highlight = { enable = true },
-      indent = { enable = true },
+      highlight = { disable = { "latex" } },
     },
   },
   {

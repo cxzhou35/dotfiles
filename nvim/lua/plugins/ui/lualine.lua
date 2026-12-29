@@ -2,9 +2,6 @@ return {
   "nvim-lualine/lualine.nvim",
   event = "VeryLazy",
   opts = function()
-    local lualine_require = require("lualine_require")
-    lualine_require.require = require
-
     local icons = LazyVim.config.icons
     local laststatus = vim.g.lualine_laststatus or vim.o.laststatus
     if vim.bo.filetype ~= "snacks_dashboard" then

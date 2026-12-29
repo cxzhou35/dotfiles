@@ -5,15 +5,6 @@ end
 
 return {
   {
-    "nvim-treesitter/nvim-treesitter",
-    opts = function(_, opts)
-      if type(opts.ensure_installed) == "table" then
-        vim.list_extend(opts.ensure_installed, { "markdown", "markdown_inline" })
-      end
-    end,
-  },
-
-  {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
@@ -123,8 +114,7 @@ return {
   -- Markdown preview
   {
     "iamcco/markdown-preview.nvim",
-    lazy = true,
-    ft = { "markdown" },
+    ft = "markdown",
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     -- Use the plugin's prebuilt binary installer instead of a root npm install,
     -- so Lazy updates do not leave package-lock/yarn changes in the checkout.
@@ -140,11 +130,6 @@ return {
         desc = "Markdown Preview",
       },
     },
-    config = function()
-      vim.g.mkdp_browser = vim.g.browser
-      vim.g.mkdp_auto_close = 1
-      vim.cmd("doautocmd mkdp_init FileType")
-    end,
   },
   {
     "HakonHarnes/img-clip.nvim",

@@ -61,7 +61,7 @@ end
 
 local version = " 󰥱 v" .. vim.version().major .. "." .. vim.version().minor .. "." .. vim.version().patch .. "\t"
 local function footer()
-  M.lazy_stats = M.lazy_stats and M.lazy_stats.startuptime > 0 and M.lazy_stats or require("lazy.stats").stats()
+  M.lazy_stats = M.lazy_stats and M.lazy_stats.startuptime > 0 and M.lazy_stats or require("lazy").stats()
   local ms = (math.floor(M.lazy_stats.startuptime * 100 + 0.5) / 100)
   return {
     align = "center",
@@ -88,12 +88,8 @@ return {
       sections = {
         { section = "header" },
         { section = "keys", gap = 1, padding = 1 },
-        { section = "startup" },
+        footer,
       },
     },
   },
-  config = function(_, opts)
-    Snacks.dashboard.sections.startup = footer
-    require("snacks").setup(opts)
-  end,
 }

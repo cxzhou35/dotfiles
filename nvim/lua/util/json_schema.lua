@@ -1,5 +1,5 @@
 local uv = vim.uv
-local M = { ttl = 7 * 24 * 60 * 60 }
+local ttl = 7 * 24 * 60 * 60
 
 local function valid(body)
   local ok, schema = pcall(vim.json.decode, body)
@@ -7,7 +7,7 @@ local function valid(body)
 end
 
 -- Only publish complete responses, even when multiple editors share the cache.
-function M.store(path, body)
+local function store(path, body)
   uv.fs_mkdir(vim.fs.dirname(path), 448) -- 0700
   local fd, tmp = uv.fs_mkstemp(path .. ".XXXXXX")
   if not fd then
@@ -19,11 +19,7 @@ function M.store(path, body)
   end
 end
 
-function M.cacheable(url)
-  return type(url) == "string" and url:match("^https://") and not url:find("[?@]")
-end
-
-function M.handler(_, params)
+return function(_, params)
   local url = type(params) == "table" and params[1] or params
   local scheme = type(url) == "string" and url:match("^(https?)://")
   if not scheme then
@@ -32,7 +28,7 @@ function M.handler(_, params)
 
   -- yamlls forwards both protocols. Only cache HTTPS URLs without credentials or query strings.
   local path
-  if M.cacheable(url) then
+  if scheme == "https" and not url:find("[?@]") then
     path = vim.fn.stdpath("cache") .. "/schemas/" .. vim.fn.sha256(url) .. ".json"
   end
   local stat = path and uv.fs_stat(path)
@@ -40,7 +36,7 @@ function M.handler(_, params)
   if stat and stat.type == "file" then
     local ok, body = pcall(vim.fn.readblob, path)
     if ok and valid(body) then
-      if os.time() - stat.mtime.sec < M.ttl then
+      if os.time() - stat.mtime.sec < ttl then
         return body
       end
       cached = body
@@ -54,7 +50,7 @@ function M.handler(_, params)
   end
   local function complete(result)
     if result.code == 0 and path and valid(result.stdout) then
-      M.store(path, result.stdout)
+      store(path, result.stdout)
     end
     if co then
       if result.code == 0 then
@@ -77,5 +73,3 @@ function M.handler(_, params)
   end
   return coroutine.yield()
 end
-
-return M

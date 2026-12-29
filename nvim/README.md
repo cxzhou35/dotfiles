@@ -88,7 +88,7 @@ and `:ConformInfo`.
 | JSON and JSONC | `jsonls` uses SchemaStore for completion and validation. JSONC files keep their formatting on save. |
 | YAML | `yamlls` uses the same SchemaStore catalog as JSON for completion and validation. |
 | Markdown | Marksman provides LSP features. Automatic formatting is disabled. See [Markdown shortcuts](#markdown). |
-| TOML | Taplo provides completion and validation. Conform uses `taplo` for formatting. |
+| TOML | Tombi provides completion and validation. Conform uses the Taplo CLI for formatting. |
 | Lua and shell | Conform uses `stylua` and `shfmt` respectively. |
 | C and C++ | Install `clang-format` separately for formatting. |
 | TeX | VimTeX uses `latexmk` and Skim on macOS. Conform uses `tex-fmt`. |
@@ -100,13 +100,14 @@ the saved copy while `curl` refreshes it in the background. A failed refresh
 leaves the previous copy intact. HTTP URLs and URLs containing `?` or `@`
 bypass the disk cache.
 
-Taplo 0.10 reads its catalog before receiving LSP settings and expects an older
-SchemaStore catalog identifier. The [TOML configuration](lua/plugins/lang/toml.lua)
-loads TOML matches from SchemaStore.nvim into Taplo’s native cache at startup.
-Taplo fetches matching schemas on demand. On normal exit, Neovim saves eligible
-HTTPS entries for seven days under `stdpath("cache")/taplo`. Local schemas stay
-in the temporary workspace. Taplo retries expired entries over the network
-before falling back to the saved copy.
+Tombi manages its own seven-day schema cache. Run `tombi cache dir` to find it.
+The [TOML configuration](lua/plugins/lang/toml.lua) allows the Tombi process to
+reach `www.schemastore.org` and `raw.githubusercontent.com` when the local DNS
+proxy returns non-public addresses. Other hosts keep Tombi’s default checks.
+
+Taplo still reads `taplo.toml` and `.taplo.toml` for formatting. For custom
+schema associations, use [Tombi’s schema settings](https://tombi-toml.github.io/tombi/main/docs/json-schema/)
+or a `#:schema` directive in the TOML file.
 
 Neovim’s Node.js provider is disabled. If you use Python remote plugins,
 check `python3_host_prog` in [options.lua](lua/config/options.lua).

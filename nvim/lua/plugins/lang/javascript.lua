@@ -32,14 +32,6 @@ return {
           },
         },
         html = { mason = vim.fn.executable("vscode-html-language-server") == 0 },
-        yamlls = {
-          filetypes = { "yaml", "yaml.dockerfile" },
-          settings = {
-            yaml = {
-              keyOrdering = false,
-            },
-          },
-        },
       },
     },
   },

@@ -86,15 +86,18 @@ and `:ConformInfo`.
 | Python | BasedPyright for LSP. Conform runs Black, then isort. |
 | JavaScript, TypeScript, CSS and HTML | Conform tries `prettierd` before `prettier`. For JS and TS, `ts_ls` uses the project root detected by nvim-lspconfig. |
 | JSON and JSONC | `jsonls` uses SchemaStore for completion and validation. JSONC files keep their formatting on save. |
+| YAML | `yamlls` uses the same SchemaStore catalog as JSON for completion and validation. |
 | Markdown | Marksman provides LSP features. Automatic formatting is disabled. See [Markdown shortcuts](#markdown). |
 | Lua, shell and TOML | Conform uses `stylua`, `shfmt` and `taplo` respectively. |
 | C and C++ | Install `clang-format` separately for formatting. |
 | TeX | VimTeX uses `latexmk` and Skim on macOS. Conform uses `tex-fmt`. |
 
-Neovim caches HTTPS schemas requested by `jsonls` under `stdpath("cache")/schemas`
-(default `~/.cache/nvim/schemas`). After seven days, the next request uses the
-saved copy while `curl` refreshes it in the background. A failed refresh leaves
-the previous copy intact. URLs containing `?` or `@` bypass the disk cache.
+`jsonls` and `yamlls` use the local catalog bundled with SchemaStore.nvim.
+They share a cache of HTTPS schemas under `stdpath("cache")/schemas`
+(default `~/.cache/nvim/schemas`). After seven days, the next request uses
+the saved copy while `curl` refreshes it in the background. A failed refresh
+leaves the previous copy intact. HTTP URLs and URLs containing `?` or `@`
+bypass the disk cache.
 
 Neovim’s Node.js provider is disabled. If you use Python remote plugins,
 check `python3_host_prog` in [options.lua](lua/config/options.lua).

@@ -21,12 +21,16 @@ end
 
 return function(_, params)
   local url = type(params) == "table" and params[1] or params
-  if type(url) ~= "string" or not url:match("^https://") then
-    return nil, { code = vim.lsp.protocol.ErrorCodes.InvalidParams, message = "Expected an HTTPS schema URL" }
+  local scheme = type(url) == "string" and url:match("^(https?)://")
+  if not scheme then
+    return nil, { code = vim.lsp.protocol.ErrorCodes.InvalidParams, message = "Expected an HTTP(S) schema URL" }
   end
 
-  -- Avoid persisting authenticated or signed URLs.
-  local path = not url:find("[?@]") and (vim.fn.stdpath("cache") .. "/schemas/" .. vim.fn.sha256(url) .. ".json")
+  -- yamlls forwards both protocols. Only cache HTTPS URLs without credentials or query strings.
+  local path
+  if scheme == "https" and not url:find("[?@]") then
+    path = vim.fn.stdpath("cache") .. "/schemas/" .. vim.fn.sha256(url) .. ".json"
+  end
   local stat = path and uv.fs_stat(path)
   local cached
   if stat and stat.type == "file" then
@@ -57,8 +61,9 @@ return function(_, params)
     end
   end
 
+  local protocols = scheme == "https" and "=https" or "=http,https"
   local cmd =
-    { "curl", "-qfsSLg", "--compressed", "--proto", "=https", "--max-time", "20", "--max-filesize", "16777216", url }
+    { "curl", "-qfsSLg", "--compressed", "--proto", protocols, "--max-time", "20", "--max-filesize", "16777216", url }
   local ok = pcall(vim.system, cmd, {}, vim.schedule_wrap(complete))
   if cached then
     return cached

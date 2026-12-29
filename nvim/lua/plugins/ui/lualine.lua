@@ -84,31 +84,6 @@ return {
             color = function() return { fg = Snacks.util.color("Constant") } end,
           },
           {
-            "copilot",
-            -- Default values
-            symbols = {
-              status = {
-                icons = {
-                  enabled = " ",
-                  sleep = " ", -- auto-trigger disabled
-                  disabled = " ",
-                  warning = " ",
-                  unknown = " ",
-                },
-                hl = {
-                  enabled = "#9EDFA6",
-                  sleep = "#9EDFA6",
-                  -- sleep = "#AEB7D0",
-                  disabled = "#6272A4",
-                  warning = "#DA9F7E",
-                  unknown = "#bb1c33",
-                },
-              },
-            },
-            show_colors = true,
-            show_loading = true,
-          },
-          {
             "diff",
             symbols = {
               added = icons.git.added,

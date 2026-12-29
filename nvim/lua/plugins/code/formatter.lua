@@ -23,8 +23,8 @@ return {
         -- markdown = { "prettier", stop_after_first = true },
         -- yaml = { "prettier", stop_after_first = true },
       },
+      default_format_opts = { lsp_format = "fallback" },
       formatters = {
-        lsp_format = "fallback",
         injected = { options = { ignore_errors = true } },
         isort = {
           prepend_args = { "--length-sort", "--lines-after-imports", "1" },
@@ -44,7 +44,7 @@ return {
     {
       "<leader>cF",
       function()
-        require("conform").format({ lsp_format = false })
+        require("conform").format({ lsp_format = "never" })
       end,
       desc = "Format buffer without LSP",
     },

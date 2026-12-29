@@ -26,11 +26,7 @@ return {
     opts = {
       servers = {
         cssls = {},
-        tailwindcss = {
-          root_dir = function(...)
-            return require("lspconfig.util").root_pattern(".git")(...)
-          end,
-        },
+        tailwindcss = {},
         ts_ls = {
           root_markers = { ".git" },
           single_file_support = false,

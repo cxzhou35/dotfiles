@@ -87,7 +87,7 @@ return {
       },
     },
     keys = {
-      { "<leader>rs", "<cmd>LspRestart<cr>", desc = "Restart LSP Server" },
+      { "<leader>rs", "<cmd>lsp restart<cr>", desc = "Restart LSP Server" },
     },
   },
 }

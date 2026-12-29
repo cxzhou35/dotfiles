@@ -17,7 +17,6 @@ opt.scrolloff = 10
 -- Persistence and recovery
 opt.writebackup = false
 opt.swapfile = false
-opt.undofile = false
 
 -- UI
 opt.colorcolumn = "100"

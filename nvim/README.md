@@ -91,6 +91,11 @@ and `:ConformInfo`.
 | C and C++ | Install `clang-format` separately for formatting. |
 | TeX | VimTeX uses `latexmk` and Skim on macOS. Conform uses `tex-fmt`. |
 
+Neovim caches HTTPS schemas requested by `jsonls` under `stdpath("cache")/schemas`
+(default `~/.cache/nvim/schemas`). After seven days, the next request uses the
+saved copy while `curl` refreshes it in the background. A failed refresh leaves
+the previous copy intact. URLs containing `?` or `@` bypass the disk cache.
+
 Neovim’s Node.js provider is disabled. If you use Python remote plugins,
 check `python3_host_prog` in [options.lua](lua/config/options.lua).
 It points to `/opt/homebrew/bin/python3.11` and needs `pynvim` in that

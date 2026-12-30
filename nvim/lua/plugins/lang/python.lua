@@ -18,10 +18,7 @@ return {
             basedpyright = {
               analysis = {
                 typeCheckingMode = "basic", -- "off" | "basic" | "standard" | "strict" | "recommended" | "all"
-                autoSearchPaths = true,
                 autoImportCompletions = true,
-                useLibraryCodeForTypes = true,
-                diagnosticMode = "openFilesOnly",
                 diagnosticSeverityOverrides = {
                   reportAny = false,
                   reportMissingTypeArgument = false,

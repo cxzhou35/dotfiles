@@ -6,6 +6,7 @@ end
 vim.filetype.add({
   extension = {
     cls = "tex",
+    mdx = "mdx",
     texb = "tex",
     texx = "tex",
   },

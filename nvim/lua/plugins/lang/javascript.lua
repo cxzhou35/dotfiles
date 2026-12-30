@@ -2,6 +2,13 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
+      setup = {
+        tailwindcss = function(_, opts)
+          opts.filetypes = vim.tbl_filter(function(ft)
+            return ft ~= "markdown"
+          end, vim.lsp.config.tailwindcss.filetypes)
+        end,
+      },
       servers = {
         cssls = { mason = vim.fn.executable("vscode-css-language-server") == 0 },
         tailwindcss = {},
